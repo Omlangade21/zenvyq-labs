@@ -16,8 +16,8 @@ const config: Config = {
         brand,
       },
       fontFamily: {
-        sans: ["'Hanken Grotesk Variable'", "system-ui", "sans-serif"],
-        serif: ["'Fraunces Variable'", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
       },
       maxWidth: { wrap: "80rem", prose: "42rem" },
       borderRadius: { ui: "10px", card: "1rem", panel: "1.5rem" },

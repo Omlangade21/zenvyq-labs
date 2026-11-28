@@ -1,8 +1,18 @@
-@import "@fontsource-variable/fraunces/opsz-italic.css";
-@import "@fontsource-variable/hanken-grotesk";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Metric-matched fallback for the Fraunces italic accent (see src/app/fonts.ts). Ascent/descent are Fraunces'
+   (97.8% / 25.5% of the em) divided by the size-adjust, so line boxes match too. */
+@font-face {
+  font-family: "Fraunces Fallback";
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Times New Roman");
+  font-style: italic;
+  size-adjust: 104%;
+  ascent-override: 94%;
+  descent-override: 24.5%;
+  line-gap-override: 0%;
+}
 
 /* ==========================================================================
    Design tokens: Phase 2 "light-first with permanent dark feature sections"

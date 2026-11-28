@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { fraunces, hankenGrotesk } from "./fonts";
 import { site } from "@/config/site";
 import { brand } from "@/design/tokens";
 import { Navbar } from "@/components/Navbar";
@@ -28,7 +29,7 @@ export const viewport: Viewport = {
 const themeInit = `try{if(localStorage.getItem("zl-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${hankenGrotesk.variable} ${fraunces.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeInit }} /></head>
       <body>
         <a href="#main" className="fixed left-4 top-[-60px] z-[100] rounded-ui bg-btn px-4 py-3 text-sm font-semibold text-btn-fg transition-[top] focus:top-4">Skip to content</a>
