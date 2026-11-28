@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Projects", description: "Selected Ze
 export default function Projects() {
   return (
     <>
-      <PageHero eyebrow="Projects" title={<>Selected work, <span className="em">clearly labelled.</span></>}>Each project below was built by our founder. They are not paid client engagements, and we only describe what we can stand behind. No public demos are available yet.</PageHero>
+      <PageHero eyebrow="Projects" crumbs={[{ name: "Projects", path: "/projects" }]} title={<>Selected work, <span className="em">clearly labelled.</span></>}>Each project below was built by our founder. They are not paid client engagements, and we only describe what we can stand behind. No public demos are available yet.</PageHero>
       <section className="section pt-4"><div className="wrap space-y-10">
         {projects.map((p) => (
           <Reveal key={p.slug}>

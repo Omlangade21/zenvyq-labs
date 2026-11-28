@@ -22,7 +22,7 @@ export default async function Project({ params }: Props) {
   const facts = [["Type", p.type], ["Role", p.role], ["Status", p.status], ["Technology", p.tech.join(", ")]];
   return (
     <>
-      <PageHero eyebrow={`Case study · ${p.category}`} title={p.title}>{p.summary}</PageHero>
+      <PageHero eyebrow={`Case study · ${p.category}`} crumbs={[{ name: "Projects", path: "/projects" }, { name: p.title, path: `/projects/${p.slug}` }]} title={p.title}>{p.summary}</PageHero>
       <section className="pb-8"><div className="wrap">
         <div className="overflow-hidden rounded-3xl border border-line bg-band p-4 sm:p-8"><ProjectVisual kind={p.kind} className="mx-auto max-w-3xl" /></div>
         <p className="mt-3 text-xs text-muted">Illustrative interface, not a screenshot.</p>

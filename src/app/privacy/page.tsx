@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/config/site";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 export const metadata: Metadata = { title: "Privacy Policy", description: "How Zenvyq Labs handles information you share through this website.", alternates: { canonical: "/privacy" } };
 const sections = [
   ["What we collect", "Only what you type into our contact form: your name, email, company, the service you need and your project details."],
@@ -11,7 +12,8 @@ const sections = [
 ];
 export default function Privacy() {
   return (
-    <section className="section pt-36 md:pt-44"><div className="wrap">
+    <section className="section pt-28 md:pt-36"><div className="wrap">
+      <Breadcrumbs trail={[{ name: "Privacy Policy", path: "/privacy" }]} />
       <h1 className="h1">Privacy Policy</h1>
       <div className="mt-10 max-w-prose space-y-8">{sections.map(([h, t]) => <div key={h}><h2 className="h3">{h}</h2><p className="mt-2 text-muted">{t}</p></div>)}</div>
     </div></section>

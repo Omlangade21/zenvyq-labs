@@ -17,11 +17,11 @@ function mail(r: Role) {
 export default function Careers() {
   return (
     <>
-      <PageHero eyebrow="Careers" title={<>Build useful things. <span className="em">Learn by doing.</span></>}>We’re a small, practical technology studio. Below are the internship roles we have recruited for. Please read the status and terms before getting in touch.</PageHero>
-      <section className="pb-6"><div className="wrap"><div className="card border-accent/50 p-6 sm:p-8">
+      <PageHero eyebrow="Careers" crumbs={[{ name: "Careers", path: "/careers" }]} title={<>Build useful things. <span className="em">Learn by doing.</span></>}>We’re a small, practical technology studio. Below are the internship roles we have recruited for. Please read the status and terms before getting in touch.</PageHero>
+      <section className="pb-6"><div className="wrap"><div className="rounded-card border border-line border-l-4 border-l-accent bg-card p-6 sm:p-8">
         <h2 className="text-lg font-semibold text-head">Before you apply</h2>
         <ul className="mt-3 space-y-2 text-muted">
-          <li><strong className="text-head">Not necessarily open.</strong> These are previous recruitment roles. Registering interest does not mean a position is available.</li>
+          <li><strong className="text-head">No roles are currently open.</strong> These are previous recruitment roles. Registering interest does not mean a position is available.</li>
           <li><strong className="text-head">Not salaried.</strong> Compensation, where offered, is performance- or commission-based, and no salary or stipend is guaranteed.</li>
           <li><strong className="text-head">Agreed in writing.</strong> Commission or incentives, qualifying criteria, attribution, payment timing and any targets must be shared and agreed in writing before work begins. Do not incur expenses on our behalf without written approval.</li>
         </ul>
@@ -29,7 +29,8 @@ export default function Careers() {
       <section className="section pt-12"><div className="wrap space-y-8">
         {roles.map((r) => (
           <Reveal key={r.title}><article className="card p-8 sm:p-12">
-            <div className="flex flex-wrap items-center gap-2"><span className="chip">Internship</span><span className="chip">{r.status === "open" ? "Open" : "Previous role · not confirmed open"}</span></div>
+            <div className="flex flex-wrap items-center gap-2"><span className="chip">Internship</span>{r.status === "open" ? <span className="chip">Open</span>
+              : <span className="inline-flex items-center gap-2 rounded-full border border-line bg-band px-3 py-1 text-[0.8rem] font-semibold text-head"><span className="h-1.5 w-1.5 rounded-full bg-muted" aria-hidden="true" />Previous role · not currently open</span>}</div>
             <h2 className="h2 mt-5 !text-[clamp(1.7rem,3vw,2.4rem)]">{r.title}</h2>
             <p className="mt-3 max-w-prose text-lg text-muted">{r.summary}</p>
             <p className="mt-4 text-sm font-semibold text-head">{r.terms}</p>
