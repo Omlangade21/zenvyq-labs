@@ -54,7 +54,7 @@ export function LeadForm({ kind, fields, submitLabel, defaults = {} }: { kind: "
   }
   const count = Object.keys(errors).length;
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="card grid gap-5 p-6 sm:grid-cols-2 sm:p-9" aria-describedby={count ? `${kind}-summary` : undefined}>
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="card grid grid-cols-1 gap-5 p-6 sm:grid-cols-2 sm:p-9" aria-describedby={count ? `${kind}-summary` : undefined}>
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div id={`${kind}-summary`} role="alert" className={count ? "rounded-ui border border-red-600/40 bg-red-50 p-4 text-sm font-medium text-red-800 sm:col-span-2" : "sr-only"}>
         {count ? `Please fix ${count === 1 ? "1 field" : `${count} fields`} below.` : ""}

@@ -40,7 +40,7 @@ export default function About() {
           <p className="eyebrow">Why Zenvyq Labs exists</p>
           <DraftMark k="whyExists" className="mb-4" />
           <h2 id="why-h" className="h2 max-w-3xl">Technology that earns its place in <span className="em">your business.</span></h2>
-          <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+          <ol className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
             {whyExists.map((w, i) => (
               <li key={w.title} className="border-t border-line pt-6">
                 <span className="text-sm font-semibold text-accent">0{i + 1}</span>
@@ -55,7 +55,7 @@ export default function About() {
       <section className="section" aria-labelledby="principles-h">
         <div className="wrap">
           <SectionHead eyebrow="How we work" id="principles-h" title="Principles we hold ourselves to." />
-          <dl className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{reasons.map((r) => <div key={r.title} className="border-t border-line pt-6"><dt className="text-xl font-semibold tracking-tight text-head">{r.title}</dt><dd className="mt-2 text-muted">{r.text}</dd></div>)}</dl>
+          <dl className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{reasons.map((r) => <div key={r.title} className="border-t border-line pt-6"><dt className="text-xl font-semibold tracking-tight text-head">{r.title}</dt><dd className="mt-2 text-muted">{r.text}</dd></div>)}</dl>
           <div className="mt-20 md:mt-28"><h3 className="mb-10 text-sm font-semibold uppercase tracking-[0.14em] text-muted">Our process</h3><ProcessSteps /></div>
         </div>
       </section>
@@ -63,7 +63,7 @@ export default function About() {
       <section className="section band" aria-labelledby="stack-h">
         <div className="wrap">
           <SectionHead eyebrow="Technology" id="stack-h" title={<>The tools we <span className="em">build with.</span></>}>Drawn from our documented projects and from this website itself.</SectionHead>
-          <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {stack.map((g) => (
               <div key={g.group} className="bg-card p-7">
                 <h3 className="text-sm font-semibold text-accent">{g.group}</h3>

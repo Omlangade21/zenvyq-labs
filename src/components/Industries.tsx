@@ -19,7 +19,7 @@ export function Industries() {
       </div>
       <div id="ind-panel" role="tabpanel" aria-labelledby={`ind-${i}`} className="card p-7 sm:p-10">
         <h3 className="h3">{cur.name}</h3>
-        <dl className="mt-8 grid gap-7 sm:grid-cols-3">
+        <dl className="mt-8 grid grid-cols-1 gap-7 sm:grid-cols-3">
           {[["The challenge", cur.problem], ["How we’d help", cur.solution], ["What we’d automate", cur.automation]].map(([t, d]) => (
             <div key={t}><dt className="mb-2 text-sm font-semibold text-accent">{t}</dt><dd className="text-muted">{d}</dd></div>
           ))}

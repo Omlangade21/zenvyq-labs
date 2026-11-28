@@ -19,12 +19,12 @@ export function EnquiryCta() {
         <p className="eyebrow">Start a project</p>
         <h2 id="cta-h" className="display max-w-4xl !text-[clamp(2.4rem,5.5vw,4.5rem)]">Have a project in <span className="em">mind?</span></h2>
         <p className="lead mt-6">Tell us what you’re trying to improve. We’ll reply with honest next steps, even if that means building less.</p>
-        <ul className="mt-12 grid gap-4 md:grid-cols-3">
+        <ul className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
           {options.map(({ Icon, k, v, href, internal }) => {
             const cls = "group flex h-full items-center gap-4 rounded-card border border-line bg-card/60 p-5 transition-colors duration-base hover:border-accent";
             const body = (<>
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-line text-accent"><Icon className="h-5 w-5" aria-hidden="true" /></span>
-              <span className="min-w-0 flex-1"><span className="block text-sm text-muted">{k}</span><span className="block truncate font-semibold text-head group-hover:text-accent">{v}</span></span>
+              <span className="min-w-0 flex-1"><span className="block text-sm text-muted">{k}</span><span className="block font-semibold text-head [overflow-wrap:anywhere] group-hover:text-accent">{v}</span></span>
               <ArrowRight className="h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-1 group-hover:text-accent motion-reduce:transition-none" aria-hidden="true" />
             </>);
             return <li key={k}>{internal ? <Link href={href} className={cls}>{body}</Link>

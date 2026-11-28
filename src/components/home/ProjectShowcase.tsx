@@ -23,7 +23,7 @@ export function ProjectShowcase() {
         </div>
         <Tabs label="Projects" idBase="proj" tabs={list.map((p) => ({ title: p.title, meta: meta(p) }))}>
           {list.map((p) => (
-            <article key={p.slug} className="grid overflow-hidden rounded-panel border border-line bg-card md:grid-cols-[1.05fr_.95fr]">
+            <article key={p.slug} className="grid grid-cols-1 overflow-hidden rounded-panel border border-line bg-card md:grid-cols-[1.05fr_.95fr]">
               <div className="band border-b border-line p-5 md:border-b-0 md:border-r">
                 <ProjectVisual kind={p.kind} />
                 <p className="mt-3 text-xs text-muted">Illustrative interface, not a screenshot.</p>

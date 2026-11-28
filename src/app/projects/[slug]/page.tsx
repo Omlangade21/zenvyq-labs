@@ -27,7 +27,7 @@ export default async function Project({ params }: Props) {
       <section className="pb-8"><div className="wrap">
         <div className="overflow-hidden rounded-3xl border border-line bg-band p-4 sm:p-8"><ProjectVisual kind={p.kind} className="mx-auto max-w-3xl" /></div>
         <p className="mt-3 text-xs text-muted">Illustrative interface, not a screenshot.</p>
-        <dl className="mt-10 grid gap-8 border-y border-line py-8 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-10 grid grid-cols-1 gap-8 border-y border-line py-8 sm:grid-cols-2 lg:grid-cols-4">
           {facts.map(([k, v]) => <div key={k}><dt className="text-sm font-semibold text-accent">{k}</dt><dd className="mt-1 text-head">{v}</dd></div>)}
         </dl>
       </div></section>

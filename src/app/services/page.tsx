@@ -40,7 +40,7 @@ export default function Services() {
               <p className="mt-5 text-muted"><span className="font-semibold text-head">Best for:</span> {s.who}</p>
               <Link href={`/contact?service=${s.id}`} className="btn-primary mt-8">Enquire about this service <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </Reveal>
-            <Reveal className="card grid gap-10 p-8 sm:grid-cols-2 sm:p-10">
+            <Reveal className="card grid grid-cols-1 gap-10 p-8 sm:grid-cols-2 sm:p-10">
               <List title="Problems it solves" items={s.problems} />
               <List title="Use cases" items={s.useCases} />
               <List title="What you receive" items={s.deliverables} />

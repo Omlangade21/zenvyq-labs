@@ -12,7 +12,7 @@ export function Tabs({ label, idBase, tabs, children }: {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const go = (n: number) => { const k = (n + tabs.length) % tabs.length; setCur(k); refs.current[k]?.focus(); };
   return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
       <div role="tablist" aria-label={label} aria-orientation="vertical" className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 lg:col-span-4 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">
         {tabs.map((t, n) => {
           const on = n === cur;

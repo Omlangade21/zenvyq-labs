@@ -54,7 +54,7 @@ export default function Home() {
           <SectionHead eyebrow="Services" id="services-h" draft="serviceDetails" title={<>Five ways we help you <span className="em">move forward.</span></>}>
             Each service is scoped around a specific business problem. Use one on its own, or combine them.
           </SectionHead>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6">
             {services.map((s, i) => (
               <ServiceCard key={s.id} s={s} large={i < 2} className={i < 2 ? "lg:col-span-3" : i === 4 ? "md:col-span-2 lg:col-span-2" : "lg:col-span-2"} />
             ))}

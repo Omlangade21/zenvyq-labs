@@ -35,7 +35,7 @@ export default function Careers() {
             <h2 className="h2 mt-5 !text-[clamp(1.7rem,3vw,2.4rem)]">{r.title}</h2>
             <p className="mt-3 max-w-prose text-lg text-muted">{r.summary}</p>
             <p className="mt-4 text-sm font-semibold text-head">{r.terms}</p>
-            <div className="mt-8 grid gap-8 md:grid-cols-2"><Points title="What you’d do" items={r.tasks} /><Points title="What helps" items={r.skills} /></div>
+            <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2"><Points title="What you’d do" items={r.tasks} /><Points title="What helps" items={r.skills} /></div>
             <a href={mail(r)} className="btn-primary mt-9">{r.status === "open" ? "Apply by email" : "Register interest by email"}</a>
           </article></Reveal>
         ))}

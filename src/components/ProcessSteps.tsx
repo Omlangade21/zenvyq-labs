@@ -4,7 +4,7 @@ import { Reveal } from "./Reveal";
 /** Five-step delivery process: a horizontal track on large screens, a vertical rail on small ones. No durations promised. */
 export function ProcessSteps() {
   return (
-    <ol className="relative grid gap-10 lg:grid-cols-5 lg:gap-6">
+    <ol className="relative grid grid-cols-1 gap-10 lg:grid-cols-5 lg:gap-6">
       <span className="absolute bottom-3 left-[0.6875rem] top-3 w-px bg-line lg:hidden" aria-hidden="true" />
       <span className="rule-gradient absolute left-0 right-0 top-[0.6875rem] hidden opacity-70 lg:block" aria-hidden="true" />
       {process.map((s) => (
