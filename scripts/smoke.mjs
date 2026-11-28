@@ -5,7 +5,7 @@
  * Checks: every key route returns 200 with a unique <title>, a canonical link and exactly one <h1>;
  * the skip link and main landmark exist; robots/sitemap respond; unknown routes return 404.
  * Phase B additions: www canonicals, JSON-LD parses, breadcrumbs on inner pages, no unverified technology,
- * homepage section order, five services, careers labelling, service preselection.
+ * homepage section order, five services, careers labelling, /contact form and metadata in <head>.
  * No dependencies; read-only GET requests only.
  */
 const BASE = (process.env.BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
@@ -58,8 +58,15 @@ for (const path of routes) {
   for (const id of ["websites", "ai", "automation", "software", "consulting"]) check(svc.includes(`id="${id}"`), `/services: missing anchor #${id}`);
   const careers = (pages["/careers"] ?? "").replace(/<script[\s\S]*?<\/script>/g, " ");
   check((careers.match(/Previous role · not currently open/g) ?? []).length === 3 && !/>Open</.test(careers), "/careers: every role must be labelled as previous and not open");
+  // D3: /contact is static and reads ?service= on the client, so the preselection itself is checked in a browser.
+  // Here: the prerendered form (with the service option) is served, and metadata sits in <head>, not <body>.
   const contact = await (await fetch(`${BASE}/contact?service=consulting`)).text();
-  check(/<option value="Technology Consulting &amp; Custom Solutions" selected/.test(contact), "/contact?service=consulting: service not preselected");
+  check(/<option value="Technology Consulting &amp; Custom Solutions"/.test(contact), "/contact?service=consulting: form with service options missing");
+  const headEnd = contact.indexOf("</head>");
+  for (const re of [/<title>/, /<meta name="description"/, /<link rel="canonical"/]) {
+    const at = contact.search(re);
+    check(at > -1 && at < headEnd, `/contact: ${re.source} must be in <head>`);
+  }
   const sitemapXml = await (await fetch(`${BASE}/sitemap.xml`)).text();
   check(!/<loc>https?:\/\/zenvyqlabs\.com/.test(sitemapXml) && sitemapXml.includes(`<loc>${CANONICAL}`), "sitemap: entries must use the canonical www host");
   check(sitemapXml.includes("/projects/bus-route-optimization"), "sitemap: Bus Route project entry must remain until Phase C");
