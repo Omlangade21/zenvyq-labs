@@ -5,7 +5,8 @@
  * Checks: every key route returns 200 with a unique <title>, a canonical link and exactly one <h1>;
  * the skip link and main landmark exist; robots/sitemap respond; unknown routes return 404.
  * Phase B additions: www canonicals, JSON-LD parses, breadcrumbs on inner pages, no unverified technology,
- * homepage section order, five services, careers labelling, /contact form and metadata in <head>.
+ * homepage section order, five services, careers labelling, /contact form and metadata in <head>,
+ * no visible draft labels and FAQPage JSON-LD on the homepage.
  * No dependencies; read-only GET requests only.
  */
 const BASE = (process.env.BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
@@ -42,6 +43,7 @@ for (const path of routes) {
   if (path !== "/") check(parsed.some((d) => d["@type"] === "BreadcrumbList") && html.includes('aria-label="Breadcrumb"'), `${path}: missing breadcrumbs`);
   const text = html.replace(/<script[\s\S]*?<\/script>/g, " ");
   check(!/\bJava\b(?!Script)|Spring Boot|Node\.js/.test(text), `${path}: mentions an unverified technology (Java/Spring Boot/Node.js)`);
+  check(!/Draft copy|pending review/i.test(text), `${path}: visible draft label`);
   pages[path] = html;
   console.log(`✓ ${path}  ${title ?? ""}`);
 }
@@ -53,6 +55,7 @@ for (const path of routes) {
   check(order.every((i) => i > 0) && order.every((v, i) => i === 0 || v > order[i - 1]), `/: homepage sections missing or out of order (${order.join(",")})`);
   for (const s of SERVICES) check(home.includes(s), `/: missing service "${s}"`);
   check(!/Bus Route/.test(home.replace(/<script[\s\S]*?<\/script>/g, " ")), "/: Bus Route Optimization should not be featured on the homepage");
+  check(/"@type":"FAQPage"/.test(home), "/: FAQPage JSON-LD missing (FAQ copy is approved)");
   check(!/<iframe/i.test(home) && home.includes("youtube.com/@zenvyq-media"), "/: media section must link to the channel without embeds");
   const svc = pages["/services"] ?? "";
   for (const id of ["websites", "ai", "automation", "software", "consulting"]) check(svc.includes(`id="${id}"`), `/services: missing anchor #${id}`);
