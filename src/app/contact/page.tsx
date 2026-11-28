@@ -13,7 +13,7 @@ export default async function Contact({ searchParams }: Props) {
   const sel = services.find((s) => s.id === service)?.title;
   const rows = [
     { Icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
-    { Icon: Globe, label: "Website", value: "zenvyqlabs.com", href: site.url },
+    { Icon: Globe, label: "Website", value: "www.zenvyqlabs.com", href: site.url },
     { Icon: MessageCircle, label: "WhatsApp", value: site.whatsappDisplay, href: site.whatsappUrl },
   ];
   return (

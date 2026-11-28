@@ -46,3 +46,19 @@ describe("navigation and SEO routes", () => {
     expect(Object.values(projectStatuses).map((s) => s.label)).toEqual(["Shipped", "Working Prototype", "In Development", "Concept / Earlier Work"]);
   });
 });
+
+describe("primary host (www)", () => {
+  it("defaults and normalises to https://www.zenvyqlabs.com", async () => {
+    const { canonicalSiteUrl, PRIMARY_SITE_URL } = await import("@/config/site");
+    expect(PRIMARY_SITE_URL).toBe("https://www.zenvyqlabs.com");
+    for (const v of [undefined, "", "https://zenvyqlabs.com", "https://zenvyqlabs.com/", "http://zenvyqlabs.com", "https://www.zenvyqlabs.com/", "not a url"]) {
+      expect(canonicalSiteUrl(v), String(v)).toBe(PRIMARY_SITE_URL);
+    }
+    expect(canonicalSiteUrl("http://localhost:3000/")).toBe("http://localhost:3000");
+  });
+
+  it("site.url, sitemap and robots never use the bare redirecting host", () => {
+    const all = [site.url, robots().sitemap, ...sitemap().map((e) => e.url)].join(" ");
+    expect(all).not.toMatch(/https?:\/\/zenvyqlabs\.com/);
+  });
+});
