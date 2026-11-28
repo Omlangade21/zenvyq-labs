@@ -12,7 +12,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 export function Footer() {
   return (
     <footer className="ink border-t border-line pb-10 pt-16">
-      <div className="wrap grid gap-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.4fr_1.3fr]">
+      <div className="wrap grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.4fr_1.3fr]">
         <div>
           <Logo />
           <p className="mt-5 max-w-sm text-[0.95rem] text-muted">{site.description}</p>

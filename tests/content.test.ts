@@ -27,7 +27,7 @@ describe("services (brief Part 1.2)", () => {
     }
   });
   it("never offer social media marketing as a service", () => {
-    expect(JSON.stringify(services.map(({ icon: _icon, ...s }) => s))).not.toMatch(/social media/i);
+    expect(JSON.stringify(services.map((s) => ({ ...s, icon: undefined })))).not.toMatch(/social media/i);
   });
   it("feed the contact form options", () => {
     expect(contactFields.find((f) => f.name === "service")?.options).toEqual([...APPROVED_SERVICES, "Not sure yet"]);
@@ -60,7 +60,7 @@ describe("evidence rules", () => {
     expect(process.map((s) => s.title)).toEqual(["Discover", "Plan", "Build", "Refine", "Deliver"]);
   });
   it("copy makes no price, timeline, client or team-size claims", () => {
-    const text = JSON.stringify({ faqs, founderStory, whyExists, problems, services: services.map(({ icon: _icon, ...s }) => s) });
+    const text = JSON.stringify({ faqs, founderStory, whyExists, problems, services: services.map((s) => ({ ...s, icon: undefined })) });
     expect(text).not.toMatch(/[₹$€£]\s?\d|\d+\s?(day|week|month)s?\b|\bclients? (include|like)\b|\b\d+\+? (clients|customers|projects delivered)\b|\bour team of\b/i);
   });
   it("every draft block is registered for review", () => {

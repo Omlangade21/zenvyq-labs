@@ -17,7 +17,7 @@ export function ProjectShowcase() {
     <section id="projects" aria-labelledby="projects-h" className="ink section relative overflow-hidden scroll-mt-20">
       <div className="tint absolute inset-0 opacity-70" aria-hidden="true" />
       <div className="wrap relative">
-        <div className="mb-12 grid gap-6 md:mb-16 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
+        <div className="mb-12 grid grid-cols-1 gap-6 md:mb-16 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
           <div><p className="eyebrow">Selected work</p><h2 id="projects-h" className="h2">Real builds, <span className="em">honestly labelled.</span></h2></div>
           <p className="lead">Founder-built projects, not paid client engagements. Each one shows only what we can stand behind.</p>
         </div>

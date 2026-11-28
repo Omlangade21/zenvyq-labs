@@ -19,7 +19,7 @@ export default async function Contact({ searchParams }: Props) {
   return (
     <>
       <PageHero eyebrow="Contact" crumbs={[{ name: "Contact", path: "/contact" }]} title={<>Have a project in <span className="em">mind?</span></>}>Let’s discuss your business requirements and explore how the right technology solution can help.</PageHero>
-      <section className="section pt-4"><div className="wrap grid gap-14 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+      <section className="section pt-4"><div className="wrap grid grid-cols-1 gap-14 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
         <div>
           <ul className="space-y-6">{rows.map(({ Icon, label, value, href }) => (
             <li key={label}><a href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="group flex items-center gap-5">

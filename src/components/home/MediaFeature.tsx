@@ -13,7 +13,7 @@ export function MediaFeature() {
       <div className="wrap">
         <Reveal className="ink relative overflow-hidden rounded-panel border border-line">
           <div className="rule-gradient absolute inset-x-0 top-0" aria-hidden="true" />
-          <div className="grid items-center gap-10 p-8 sm:p-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-16 lg:p-16">
+          <div className="grid grid-cols-1 items-center gap-10 p-8 sm:p-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-16 lg:p-16">
             <div>
               <p className="eyebrow">{site.media.name}</p>
               <DraftMark k="media" className="mb-4" />

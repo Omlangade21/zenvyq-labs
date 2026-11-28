@@ -30,7 +30,7 @@ export default async function Project({ params }: Props) {
           {facts.map(([k, v]) => <div key={k}><dt className="text-sm font-semibold text-accent">{k}</dt><dd className="mt-1 text-head">{v}</dd></div>)}
         </dl>
       </div></section>
-      <section className="section"><div className="wrap grid gap-14 lg:grid-cols-[1.2fr_.8fr] lg:gap-24">
+      <section className="section"><div className="wrap grid grid-cols-1 gap-14 lg:grid-cols-[1.2fr_.8fr] lg:gap-24">
         <div className="max-w-prose space-y-12">
           {[["Overview", p.overview], ["The problem", p.problem], ["Our approach", p.approach]].map(([h, t]) => <div key={h}><h2 className="h3">{h}</h2><p className="mt-3 text-lg text-muted">{t}</p></div>)}
           <div><h2 className="h3">What was built</h2><ul className="mt-4 space-y-3">{p.built.map((b) => <li key={b} className="flex gap-3 text-lg text-muted"><Check className="mt-1.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />{b}</li>)}</ul></div>

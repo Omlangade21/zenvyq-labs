@@ -30,7 +30,7 @@ export default function Services() {
       </div>
       {services.map((s, i) => { const Icon = s.icon; return (
         <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className={`section scroll-mt-32 ${i % 2 ? "band" : ""}`}>
-          <div className="wrap grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
+          <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
             <Reveal className="lg:sticky lg:top-36 lg:self-start">
               <p className="flex items-center gap-3 text-sm font-semibold text-muted"><span className="grid h-11 w-11 place-items-center rounded-ui bg-sel text-brand-blue"><Icon className="h-5 w-5" aria-hidden="true" /></span>{s.n}</p>
               <h2 id={`${s.id}-h`} className="h2 mt-5">{s.title}</h2>

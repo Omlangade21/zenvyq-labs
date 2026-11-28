@@ -6,7 +6,7 @@ export function Industries() {
   const [i, setI] = useState(0);
   const cur = industries[i];
   return (
-    <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-14">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-14">
       <div role="tablist" aria-label="Industries" aria-orientation="vertical" className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:gap-0 lg:overflow-visible lg:pb-0">
         {industries.map((d, n) => (
           <button key={d.name} role="tab" id={`ind-${n}`} aria-selected={i === n} aria-controls="ind-panel" tabIndex={i === n ? 0 : -1}

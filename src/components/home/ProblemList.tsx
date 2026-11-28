@@ -9,7 +9,7 @@ export function ProblemList() {
   const byId = Object.fromEntries(services.map((s) => [s.id, s]));
   return (
     <section id="problems" aria-labelledby="problems-h" className="section band scroll-mt-20">
-      <div className="wrap grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
+      <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow">Problems we solve</p>
           <DraftMark k="problems" className="mb-4" />

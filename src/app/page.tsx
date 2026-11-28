@@ -27,7 +27,7 @@ export default function Home() {
     <>
       <section aria-labelledby="hero-h" className="tint relative overflow-hidden pb-20 pt-28 md:pb-28 md:pt-40">
         <div className="gridlines absolute inset-0" aria-hidden="true" />
-        <div className="wrap relative grid items-center gap-14 lg:grid-cols-[1.08fr_.92fr] lg:gap-12">
+        <div className="wrap relative grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.08fr_.92fr] lg:gap-12">
           <div>
             <p className="eyebrow">Websites · AI · Automation · Custom software</p>
             <h1 id="hero-h" className="display">Build Better. Automate <span className="em text-gradient pr-1">Smarter.</span></h1>
@@ -76,7 +76,7 @@ export default function Home() {
       <MediaFeature />
 
       <section id="faq" aria-labelledby="faq-h" className="section scroll-mt-20">
-        <div className="wrap grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+        <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <p className="eyebrow">FAQ</p>
             <DraftMark k="faq" className="mb-4" />

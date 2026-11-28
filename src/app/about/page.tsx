@@ -20,7 +20,7 @@ export default function About() {
       </PageHero>
 
       <section className="section pt-6" aria-labelledby="founder-h">
-        <div className="wrap grid gap-12 lg:grid-cols-[.75fr_1.25fr] lg:gap-20">
+        <div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-[.75fr_1.25fr] lg:gap-20">
           <Reveal className="lg:sticky lg:top-28 lg:self-start"><FounderCard /></Reveal>
           <Reveal className="max-w-prose">
             <p className="eyebrow">From the founder</p>

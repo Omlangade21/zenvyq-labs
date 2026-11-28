@@ -14,7 +14,7 @@ export default function Projects() {
       <section className="section pt-4"><div className="wrap space-y-10">
         {projects.map((p) => (
           <Reveal key={p.slug}>
-            <Link href={`/projects/${p.slug}`} className="card group grid overflow-hidden transition hover:border-accent lg:grid-cols-[1.1fr_.9fr]">
+            <Link href={`/projects/${p.slug}`} className="card group grid grid-cols-1 overflow-hidden transition hover:border-accent lg:grid-cols-[1.1fr_.9fr]">
               <div className="band border-b border-line p-5 sm:p-8 lg:border-b-0 lg:border-r"><ProjectVisual kind={p.kind} /></div>
               <div className="flex flex-col p-8 sm:p-12">
                 <p className="text-sm font-semibold text-accent">{p.n} · {p.category}</p>
