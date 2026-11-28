@@ -32,6 +32,9 @@ for (const path of routes) {
   check(/<html[^>]*lang="en"/.test(html), `${path}: missing lang attribute`);
   const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? "";
   check(canon.startsWith(CANONICAL), `${path}: canonical ${canon} does not use ${CANONICAL}`);
+  const ogUrl = html.match(/<meta property="og:url" content="([^"]+)"/)?.[1] ?? "";
+  check(ogUrl === canon, `${path}: og:url ${ogUrl} does not match canonical ${canon}`);
+  check(/<meta property="og:image" content="[^"]+"/.test(html), `${path}: missing og:image`);
   const lds = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   const parsed = [];
   for (const raw of lds) { try { parsed.push(JSON.parse(raw)); } catch { check(false, `${path}: JSON-LD does not parse`); } }

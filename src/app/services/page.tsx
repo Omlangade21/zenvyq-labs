@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/metadata";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { DraftMark } from "@/components/DraftMark";
@@ -9,11 +10,11 @@ import { PageHero, SectionHead } from "@/components/ui";
 import { services } from "@/data/content";
 import { servicesLd } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Services",
   description: "Modern website development, AI solutions, business automation, custom software development, and technology consulting & custom solutions from Zenvyq Labs.",
   alternates: { canonical: "/services" },
-};
+});
 const List = ({ items, title }: { items: string[]; title: string }) => (
   <div><h3 className="mb-4 text-sm font-semibold text-accent">{title}</h3><ul className="space-y-2.5">{items.map((i) => <li key={i} className="flex gap-3"><Check className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{i}</li>)}</ul></div>
 );

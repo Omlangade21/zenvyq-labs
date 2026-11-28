@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/metadata";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
@@ -6,7 +7,7 @@ import { PageHero } from "@/components/ui";
 import { ProjectVisual } from "@/components/visuals";
 import { projects } from "@/data/content";
 
-export const metadata: Metadata = { title: "Projects", description: "Selected Zenvyq Labs projects: AuraVerify, the Bus Route Optimization System and a multimodal macOS AI assistant.", alternates: { canonical: "/projects" } };
+export const metadata: Metadata = withSocial({ title: "Projects", description: "Selected Zenvyq Labs projects: AuraVerify, the Bus Route Optimization System and a multimodal macOS AI assistant.", alternates: { canonical: "/projects" } });
 export default function Projects() {
   return (
     <>

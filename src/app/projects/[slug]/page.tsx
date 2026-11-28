@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
@@ -12,7 +13,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
-  return p ? { title: `${p.title}: ${p.category}`, description: p.overview, alternates: { canonical: `/projects/${p.slug}` } } : {};
+  return p ? withSocial({ title: `${p.title}: ${p.category}`, description: p.overview, alternates: { canonical: `/projects/${p.slug}` } }) : {};
 }
 export default async function Project({ params }: Props) {
   const { slug } = await params;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/metadata";
 import { Globe, Mail, MessageCircle } from "lucide-react";
 import { LeadForm } from "@/components/LeadForm";
 import { PageHero } from "@/components/ui";
@@ -6,7 +7,7 @@ import { contactFields } from "@/data/forms";
 import { services } from "@/data/content";
 import { site } from "@/config/site";
 
-export const metadata: Metadata = { title: "Contact", description: "Tell Zenvyq Labs about your website, AI, automation, software or consulting project. Email hello@zenvyqlabs.com, message us on WhatsApp or send an enquiry.", alternates: { canonical: "/contact" } };
+export const metadata: Metadata = withSocial({ title: "Contact", description: "Tell Zenvyq Labs about your website, AI, automation, software or consulting project. Email hello@zenvyqlabs.com, message us on WhatsApp or send an enquiry.", alternates: { canonical: "/contact" } });
 type Props = { searchParams: Promise<{ service?: string }> };
 export default async function Contact({ searchParams }: Props) {
   const { service } = await searchParams;

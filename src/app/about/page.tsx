@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/metadata";
 import { DraftMark } from "@/components/DraftMark";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { Reveal } from "@/components/Reveal";
@@ -7,11 +8,11 @@ import { FounderCard } from "@/components/about/FounderCard";
 import { reasons, stack } from "@/data/content";
 import { founderStory, whyExists } from "@/data/founder";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "About",
   description: "Zenvyq Labs is a founder-led technology studio run by Om Langade, building practical websites, AI solutions, automation and custom software.",
   alternates: { canonical: "/about" },
-};
+});
 export default function About() {
   return (
     <>

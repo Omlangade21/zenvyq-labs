@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/metadata";
 import { site } from "@/config/site";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-export const metadata: Metadata = { title: "Privacy Policy", description: "How Zenvyq Labs handles information you share through this website.", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = withSocial({ title: "Privacy Policy", description: "How Zenvyq Labs handles information you share through this website.", alternates: { canonical: "/privacy" } });
 const sections = [
   ["What we collect", "Only what you type into our contact form: your name, email, company, the service you need and your project details."],
   ["How we use it", "To reply to your enquiry and discuss your project. We don’t sell your information or use it for unrelated marketing."],

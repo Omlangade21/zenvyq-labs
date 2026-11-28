@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/metadata";
 import { Check } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { PageHero } from "@/components/ui";
 import { roles, type Role } from "@/data/content";
 import { site } from "@/config/site";
 
-export const metadata: Metadata = { title: "Careers & Internships", description: "Internship roles previously offered at Zenvyq Labs in lead research, outreach and digital content. Terms are performance-based; read them before registering interest.", alternates: { canonical: "/careers" } };
+export const metadata: Metadata = withSocial({ title: "Careers & Internships", description: "Internship roles previously offered at Zenvyq Labs in lead research, outreach and digital content. Terms are performance-based; read them before registering interest.", alternates: { canonical: "/careers" } });
 const Points = ({ title, items }: { title: string; items: string[] }) => (
   <div><h3 className="font-semibold text-head">{title}</h3><ul className="mt-3 space-y-2.5">{items.map((i) => <li key={i} className="flex gap-3 text-[0.95rem] text-muted"><Check className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />{i}</li>)}</ul></div>
 );
