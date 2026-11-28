@@ -1,48 +1,5 @@
 import type { Project } from "@/data/content";
 
-const bar = "rounded-full bg-line";
-/** Illustrative interface composition: website, AI assistant and automation flow. Decorative only. */
-export function HeroVisual() {
-  const steps = ["New enquiry", "WhatsApp reply", "Added to CRM"];
-  return (
-    <div className="relative mx-auto aspect-[5/4.5] w-full max-w-[36rem]" aria-hidden="true">
-      <div className="absolute inset-x-0 top-0 h-[76%] overflow-hidden rounded-2xl border border-line bg-card shadow-[0_40px_90px_-40px_rgba(6,20,27,.55)]">
-        <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
-          {[0, 1, 2].map((i) => <i key={i} className="h-2.5 w-2.5 rounded-full bg-line" />)}
-          <span className={`${bar} ml-3 h-4 w-40 bg-band`} />
-        </div>
-        <div className="grid grid-cols-[1.15fr_.85fr] gap-6 p-6">
-          <div className="space-y-3">
-            <span className="block h-2.5 w-20 rounded-full bg-accent/80" />
-            <span className="block h-6 w-full rounded-md bg-head/90" /><span className="block h-6 w-3/4 rounded-md bg-head/90" />
-            <span className={`${bar} block h-2.5 w-full`} /><span className={`${bar} block h-2.5 w-5/6`} />
-            <span className="mt-4 block h-9 w-32 rounded-full bg-btn" />
-          </div>
-          <div className="space-y-2.5 rounded-xl border border-line bg-band p-3.5">
-            {[0, 1, 2, 3].map((i) => <div key={i} className="flex items-center gap-2.5"><span className="h-6 w-6 shrink-0 rounded-full bg-blue/50" /><span className={`${bar} h-2 flex-1`} /></div>)}
-          </div>
-        </div>
-      </div>
-      <div className="absolute bottom-0 left-0 w-[56%] rounded-2xl border border-line bg-band p-4 shadow-[0_30px_70px_-30px_rgba(6,20,27,.6)]">
-        <div className="mb-3 flex items-center gap-2 text-[0.7rem] font-semibold text-muted"><span className="h-2 w-2 rounded-full bg-accent" />AI assistant</div>
-        <span className="ml-auto block h-7 w-3/4 rounded-xl rounded-br-sm bg-line" />
-        <div className="mt-2.5 space-y-1.5 rounded-xl rounded-bl-sm border border-accent/40 bg-accent/10 p-3"><span className="block h-2 w-full rounded-full bg-accent/50" /><span className="block h-2 w-2/3 rounded-full bg-accent/50" /></div>
-      </div>
-      <div className="absolute bottom-[4%] right-0 w-[38%] rounded-2xl border border-line bg-card p-4 shadow-[0_30px_70px_-30px_rgba(6,20,27,.6)]">
-        <p className="mb-3 text-[0.7rem] font-semibold text-muted">Automation</p>
-        <ol className="space-y-2.5">
-          {steps.map((s, i) => (
-            <li key={s} className="relative flex items-center gap-2.5 text-[0.7rem] font-medium text-head">
-              <span className="relative z-10 grid h-5 w-5 place-items-center rounded-full border border-accent bg-bg"><span className="h-1.5 w-1.5 rounded-full bg-accent" /></span>{s}
-              {i < steps.length - 1 && <span className="absolute left-2.5 top-5 h-3 w-px bg-line" />}
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
-  );
-}
-
 const T = "fill-muted text-[13px] font-semibold";
 function Window({ children, title }: { children: React.ReactNode; title: string }) {
   return (
