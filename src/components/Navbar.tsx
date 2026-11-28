@@ -60,7 +60,7 @@ export function Navbar() {
         </nav>
         <div className="flex items-center gap-3">
           <ThemeSelector />
-          <Link href="/contact" className="btn-primary btn-sm hidden lg:inline-flex">Let’s Talk</Link>
+          <Link href="/contact" className="btn-primary btn-sm hidden lg:inline-flex">Start a project</Link>
           <button ref={toggleRef} type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu"
             className="grid h-11 w-11 place-items-center rounded-ui border border-line text-head lg:hidden" onClick={() => setOpen((o) => !o)}>
             {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
@@ -76,7 +76,7 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-          <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary mt-8">Let’s Talk</Link>
+          <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary mt-8">Start a project</Link>
           <a href={`mailto:${site.email}`} className="mt-5 text-center text-base font-medium text-muted hover:text-head">{site.email}</a>
         </nav>
       )}

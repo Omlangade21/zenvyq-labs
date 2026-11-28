@@ -4,10 +4,12 @@ import { site } from "@/config/site";
 import { brand } from "@/design/tokens";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { CtaBand } from "@/components/CtaBand";
+import { EnquiryCta } from "@/components/EnquiryCta";
+import { JsonLd } from "@/components/JsonLd";
+import { siteDescription, siteGraph } from "@/lib/structured-data";
 
-const title = "Zenvyq Labs | Web Development, AI Solutions & Business Automation";
-const description = "Zenvyq Labs builds modern websites, intelligent AI solutions, custom software and business automation systems to help businesses grow and operate smarter.";
+const title = "Zenvyq Labs | Websites, AI Solutions, Automation & Custom Software";
+const description = siteDescription;
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: title, template: "%s | Zenvyq Labs" },
@@ -22,10 +24,6 @@ export const viewport: Viewport = {
   themeColor: brand.white,
   colorScheme: "light",
 };
-const jsonLd = {
-  "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, slogan: site.tagline,
-  description, email: site.email, logo: `${site.url}/brand/zenvyq-logo.png`, sameAs: [site.github],
-};
 // Runs before first paint so a saved dark preference never flashes light. No saved choice = light.
 const themeInit = `try{if(localStorage.getItem("zl-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -34,10 +32,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head><script dangerouslySetInnerHTML={{ __html: themeInit }} /></head>
       <body>
         <a href="#main" className="fixed left-4 top-[-60px] z-[100] rounded-ui bg-btn px-4 py-3 text-sm font-semibold text-btn-fg transition-[top] focus:top-4">Skip to content</a>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd data={siteGraph()} />
         <Navbar />
         <main id="main" tabIndex={-1}>{children}</main>
-        <CtaBand />
+        <EnquiryCta />
         <Footer />
       </body>
     </html>
