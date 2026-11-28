@@ -225,3 +225,56 @@ No `service_role` key, database password, or provider key (OpenAI, Google, AWS, 
 ## 7. Cost
 
 **US $0.** Lighthouse 13.6.0 ran via `npx` from the npm cache; nothing was installed globally. No paid services.
+
+## 8. Final release (Phase B completion)
+
+**Correction to round 2.** Round 2 listed `src/components/Tabs.tsx` as unused. That was wrong: the search missed a relative import. `src/components/home/ProjectShowcase.tsx` imports it (`import { Tabs } from "../Tabs"`) and renders it for the homepage project tabs, so it is kept.
+
+**Cleanup.**
+- `PHASE_B_PLAN.md`: the status header is corrected; the plan body is unchanged.
+- Bus Route Optimization: the project data is identical to Production, `featured: false`, so it doesn't appear on the homepage. `/projects` and its detail page still list it.
+
+**Copy.** All ten draft blocks are finalised and set to `approved: true` in `src/data/drafts.ts`, so no draft labels render.
+- Two FAQ answers were added: working with existing tools, and what happens after an enquiry.
+- The founder story gained a third paragraph about approach.
+- The footer description was tightened.
+- Facts used: verified only (Amity University Noida, Computer Science; Maincrafts Technology internship; AuraVerify in Flask, team of three; macOS assistant in development).
+- No clients, numbers, testimonials or outcomes are claimed.
+
+**Release-state checks.**
+- The FAQPage JSON-LD is now emitted on `/`.
+- `npm run release-check` passes.
+- The smoke test now also fails on any visible draft label or a missing FAQPage.
+
+**Pre-merge state.**
+- Production: `main` = `a4c3f7f` (Vercel deployment 7464038147, 2026-10-31).
+- `main` is an ancestor of `phase2/core-redesign`, so the merge is clean (`--no-ff`).
+- Release Preview: `d495195`, Vercel deployment 8133159568 (Preview, `production_environment: false`), https://zenvyq-labs-mr1os5ztv-omlangade21s-projects.vercel.app.
+
+**Tests on the release commit (`d495195`).**
+
+| Check | Where | Result |
+|---|---|---|
+| TypeScript, ESLint, Vitest (`npm run check`) | local | ✅ 62 passed, 1 skipped (release gate, run separately) |
+| `npm run release-check` | local | ✅ passes (0 unapproved drafts) |
+| `npm run build` | local | ✅ every route static (○/●) |
+| Smoke, 9 routes + robots, sitemap, 404 | local | ✅ |
+| Overflow and h1 count, 10 pages × 320/360/375/390/768/1024/1280/1440 | local and Preview | ✅ 80/80 clean on each |
+| Draft labels, canonical, JSON-LD types, `X-Robots-Tag` | Preview | ✅ no labels; www canonicals; FAQPage on `/`; Vercel `noindex` on the Preview only |
+| Contact preselect (`?service=`) | local and Preview | ✅ |
+| Form validation, with Formspree blocked (no request sent) | local | ✅ 3 errors announced, focus on first field, 0 requests |
+| Mobile menu: open, links, Escape, focus return | local | ✅ |
+| Light/dark toggle; light default under OS dark | local | ✅ |
+| Internal links (17) and anchors; external links (6) | local | ✅ all 200 |
+| Client bundle secret scan | local | ✅ clean |
+| `npm audit` (all and `--omit=dev`) | local | ✅ 0 vulnerabilities |
+| Schema.org validator (`/`, `/services`, `/projects/auraverify`, `/about`, `/contact`, `/careers`) | local HTML | ✅ 0 errors, 0 warnings; FAQPage validated |
+| Lighthouse 13.6.0, mobile and desktop, 8 pages (16 runs) | **local** `next start` (the Preview is behind Vercel Authentication) | ✅ 100/100/100/100 on all 16; CLS 0.000; LCP 0.8–0.9 s mobile, 0.2 s desktop; TBT ≤ 10 ms |
+
+**Not tested.**
+- A real Formspree submission (not authorised).
+- Real devices and Safari/WebKit.
+- Reduced motion: checked only through the CSS rules and Chromium emulation.
+- Lighthouse on the Preview: blocked by Vercel Authentication. After release it runs on public Production instead.
+
+**Merge.** `phase2/core-redesign` merged into `main` with `--no-ff`. Production is deployed by the existing Vercel Git integration; Vercel settings, domains, DNS and environment variables are unchanged.
