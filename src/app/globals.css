@@ -1,62 +1,140 @@
-@import "@fontsource-variable/fraunces/opsz-italic.css";
-@import "@fontsource-variable/hanken-grotesk";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ---------- Colour tokens ----------
-   Dark is the default. System mode (no data-theme attribute) follows the OS using CSS only, so there is no flash.
-   .ink always re-applies the dark tokens, giving light mode deliberate navy feature sections. */
-:root, :root[data-theme="dark"], .ink {
+/* Metric-matched fallback for the Fraunces italic accent (see src/app/fonts.ts). Ascent/descent are Fraunces'
+   (97.8% / 25.5% of the em) divided by the size-adjust, so line boxes match too. */
+@font-face {
+  font-family: "Fraunces Fallback";
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Times New Roman");
+  font-style: italic;
+  size-adjust: 104%;
+  ascent-override: 94%;
+  descent-override: 24.5%;
+  line-gap-override: 0%;
+}
+
+/* ==========================================================================
+   Design tokens: Phase 2 "light-first with permanent dark feature sections"
+   --------------------------------------------------------------------------
+   • Light is the default for every visitor (no OS-driven switch).
+   • .ink re-applies the Midnight Navy tokens, giving deliberate dark feature sections in any theme.
+   • [data-theme="dark"] is an optional manual preference (see ThemeSelector) using the same dark tokens.
+   • Colour values are space-separated RGB so Tailwind can apply alpha: rgb(var(--x) / <alpha>).
+   • Brand palette source: src/design/tokens.ts. Contrast is enforced by tests/tokens.test.ts.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  /* Brand (fixed in every theme) */
+  --brand-blue: 37 99 235;    /* #2563EB */
+  --brand-violet: 104 85 232; /* #6855E8 */
+  --brand-cyan: 6 182 212;    /* #06B6D4 */
+  --brand-navy: 16 24 40;     /* #101828 */
+  --brand-white: 244 247 252; /* #F4F7FC */
+  --brand-ice: 220 232 250;   /* #DCE8FA */
+  --grad-brand: linear-gradient(100deg, rgb(var(--brand-blue)) 0%, rgb(var(--brand-violet)) 52%, rgb(var(--brand-cyan)) 100%);
+
+  /* Semantic: light surfaces */
+  --bg: 244 247 252;   /* Soft White */
+  --band: 234 241 251; /* quiet alternate section */
+  --card: 255 255 255;
+  --line: 212 223 240;
+  --fg: 52 64 84;      /* body text  #344054 */
+  --head: 16 24 40;    /* headings   Midnight Navy */
+  --muted: 71 84 103;  /* secondary  #475467 */
+  --accent: 37 99 235; /* Electric Blue */
+  --blue: 37 99 235;
+  --violet: 104 85 232;
+  --cyan: 6 182 212;
+  --sel: 220 232 250;  /* Ice Blue */
+  --btn-bg: 37 99 235;
+  --btn-fg: 255 255 255;
+  --header-bg: rgba(244, 247, 252, 0.86);
+  --tint-a: rgba(37, 99, 235, 0.09);
+  --tint-b: rgba(104, 85, 232, 0.07);
+
+  /* Motion */
+  --ease-brand: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 450ms;
+}
+
+/* Semantic: Midnight Navy surfaces (permanent dark sections + optional dark preference) */
+:root[data-theme="dark"],
+.ink {
   color-scheme: dark;
-  --bg:6 20 27; --band:10 27 38; --card:15 34 48; --line:31 53 70;
-  --fg:195 205 208; --head:242 247 248; --muted:143 162 168;
-  --accent:47 208 240; --blue:76 134 255; --violet:165 107 255; --sel:176 215 216;
-  --btn-bg:47 208 240; --btn-fg:4 20 27; --header-bg:rgba(6,20,27,.82); --tint-a:rgba(76,134,255,.16); --tint-b:rgba(165,107,255,.12);
-}
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg:244 248 249; --band:232 240 242; --card:255 255 255; --line:211 223 226;
-  --fg:51 67 74; --head:6 20 27; --muted:86 103 109;
-  --accent:42 95 234; --blue:42 95 234; --violet:122 63 240; --sel:176 215 216;
-  --btn-bg:42 95 234; --btn-fg:255 255 255; --header-bg:rgba(244,248,249,.86); --tint-a:rgba(42,95,234,.10); --tint-b:rgba(122,63,240,.08);
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-  color-scheme: light;
-  --bg:244 248 249; --band:232 240 242; --card:255 255 255; --line:211 223 226;
-  --fg:51 67 74; --head:6 20 27; --muted:86 103 109;
-  --accent:42 95 234; --blue:42 95 234; --violet:122 63 240; --sel:176 215 216;
-  --btn-bg:42 95 234; --btn-fg:255 255 255; --header-bg:rgba(244,248,249,.86); --tint-a:rgba(42,95,234,.10); --tint-b:rgba(122,63,240,.08);
-  }
+  --bg: 16 24 40;     /* Midnight Navy */
+  --band: 22 32 53;
+  --card: 27 39 64;
+  --line: 47 62 92;
+  --fg: 205 213 226;
+  --head: 244 247 252;
+  --muted: 155 168 190;
+  --accent: 6 182 212; /* Cyan reads best on navy */
+  --sel: 47 62 92;
+  --btn-bg: 6 182 212;
+  --btn-fg: 16 24 40;
+  --header-bg: rgba(16, 24, 40, 0.84);
+  --tint-a: rgba(37, 99, 235, 0.22);
+  --tint-b: rgba(104, 85, 232, 0.16);
 }
 .ink { background: rgb(var(--bg)); color: rgb(var(--fg)); }
 
 html { scroll-padding-top: 5rem; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { @apply bg-bg font-sans text-[1.0625rem] leading-relaxed text-fg antialiased; }
-::selection { background: rgb(var(--accent)); color: #04141b; }
+::selection { background: rgb(var(--sel)); color: rgb(var(--head)); }
 :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 6px; }
+/* The skip link moves focus to <main tabindex="-1">; it should not draw a ring around the whole page. */
+main:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1 !important; transform: none !important; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-wrap px-6 lg:px-10; }
-  .section { @apply py-24 md:py-32; }
+  /* Layout */
+  .wrap { @apply mx-auto w-full max-w-wrap px-4 sm:px-6 lg:px-10; }
+  .section { @apply py-20 md:py-32; }
   .band { @apply bg-band; }
-  .display { @apply font-sans text-[clamp(2.75rem,7vw,5.75rem)] font-semibold leading-[1.0] tracking-[-0.04em] text-head; }
-  .h1 { @apply font-sans text-[clamp(2.4rem,5.2vw,4.5rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-head; }
-  .h2 { @apply font-sans text-[clamp(2rem,3.9vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-head; }
+
+  /* Typography scale */
+  .display { @apply font-sans text-[clamp(2.6rem,7vw,5.75rem)] font-semibold leading-[1.0] tracking-[-0.04em] text-head; text-wrap: balance; }
+  .h1 { @apply font-sans text-[clamp(2.3rem,5.2vw,4.5rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-head; text-wrap: balance; }
+  .h2 { @apply font-sans text-[clamp(1.9rem,3.9vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-head; text-wrap: balance; }
   .h3 { @apply font-sans text-xl font-semibold leading-snug tracking-[-0.015em] text-head sm:text-2xl; }
   .em { @apply font-serif font-normal italic tracking-[-0.02em] text-accent; }
-  .lead { @apply max-w-prose text-lg leading-relaxed text-muted sm:text-xl; }
+  .lead { @apply max-w-prose text-lg leading-relaxed text-muted sm:text-xl; text-wrap: pretty; }
   .eyebrow { @apply mb-5 flex items-center gap-3 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-accent before:h-px before:w-8 before:bg-accent; }
-  .card { @apply rounded-2xl border border-line bg-card; }
+
+  /* Surfaces */
+  .card { @apply rounded-card border border-line bg-card; }
+  .card-lift { @apply card shadow-card transition duration-base ease-brand hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-lift motion-reduce:hover:translate-y-0; }
   .chip { @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-[0.8rem] font-medium text-fg; }
-  .btn { @apply inline-flex min-h-[3.1rem] items-center justify-center gap-2 rounded-full px-7 text-[0.95rem] font-semibold transition duration-200; }
-  .btn-primary { @apply btn bg-btn text-btn-fg hover:brightness-110; }
+
+  /* Actions: min height 44px for touch targets */
+  .btn { @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-full px-7 text-[0.95rem] font-semibold transition duration-fast ease-brand disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply btn bg-btn text-btn-fg hover:brightness-110 active:brightness-95; }
   .btn-ghost { @apply btn border border-line text-head hover:border-accent hover:text-accent; }
-  .input { @apply w-full rounded-xl border border-line bg-bg px-4 py-3.5 text-[0.95rem] text-head placeholder:text-muted transition-colors focus:border-accent focus:outline-none; }
+  .btn-sm { @apply px-5 text-sm; }
+
+  .input { @apply w-full rounded-ui border border-line bg-card px-4 py-3.5 text-[0.95rem] text-head placeholder:text-muted transition-colors focus:border-accent focus:outline-none aria-[invalid=true]:border-red-600; }
+
+  /* Brand gradient: reserve for large display text, thin rules and small marks */
+  .text-gradient { background-image: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bg-brand-gradient { background-image: var(--grad-brand); }
+  .rule-gradient { @apply h-px w-full; background-image: var(--grad-brand); }
+
+  /* Backgrounds */
   .tint { background-image: radial-gradient(60rem 32rem at 85% -10%, var(--tint-a), transparent 60%), radial-gradient(40rem 26rem at 5% 0%, var(--tint-b), transparent 60%); }
   .gridlines { background-image: linear-gradient(rgb(var(--line)) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--line)) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000, transparent 70%); mask-image: radial-gradient(ellipse at 70% 30%, #000, transparent 70%); opacity: .35; }
 }
+
+/* Hero workflow (src/components/home/HeroWorkflow.tsx). No fill-mode: under reduced motion the global rule above
+   ends each animation immediately and the elements fall back to their static base styles. */
+@keyframes zl-signal { 0% { top: 2rem; opacity: 0; } 8%, 92% { opacity: 1; } 100% { top: calc(100% - 2.4rem); opacity: 0; } }
+@keyframes zl-step {
+  0%, 30% { border-color: rgb(var(--accent) / 0.6); box-shadow: 0 0 0 4px rgb(var(--accent) / 0.08); }
+  38%, 100% { border-color: rgb(var(--line)); box-shadow: 0 0 0 0 transparent; }
+}
+.wf-signal { top: 2rem; opacity: 0; animation: zl-signal 4.8s var(--ease-brand) infinite; }
+.wf-step { animation: zl-step 4.8s var(--ease-brand) infinite; }
