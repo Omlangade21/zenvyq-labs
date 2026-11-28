@@ -4,6 +4,8 @@
  *   BASE_URL=http://localhost:3000 npm run smoke
  * Checks: every key route returns 200 with a unique <title>, a canonical link and exactly one <h1>;
  * the skip link and main landmark exist; robots/sitemap respond; unknown routes return 404.
+ * Phase B additions: www canonicals, JSON-LD parses, breadcrumbs on inner pages, no unverified technology,
+ * homepage section order, five services, careers labelling, service preselection.
  * No dependencies; read-only GET requests only.
  */
 const BASE = (process.env.BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
@@ -11,6 +13,9 @@ const routes = ["/", "/services", "/projects", "/projects/auraverify", "/project
 const failures = [];
 const titles = new Map();
 const check = (ok, msg) => { if (!ok) failures.push(msg); };
+const CANONICAL = (process.env.EXPECT_CANONICAL ?? "https://www.zenvyqlabs.com").replace(/\/$/, "");
+const SERVICES = ["Modern Website Development", "AI Solutions", "Business Automation", "Custom Software Development", "Technology Consulting &amp; Custom Solutions"];
+const pages = {};
 
 for (const path of routes) {
   const res = await fetch(BASE + path, { redirect: "manual" });
@@ -25,7 +30,36 @@ for (const path of routes) {
   check(h1s === 1, `${path}: expected exactly one <h1>, found ${h1s}`);
   check(html.includes('href="#main"') && /<main[^>]*id="main"/.test(html), `${path}: missing skip link or main landmark`);
   check(/<html[^>]*lang="en"/.test(html), `${path}: missing lang attribute`);
+  const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? "";
+  check(canon.startsWith(CANONICAL), `${path}: canonical ${canon} does not use ${CANONICAL}`);
+  const lds = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  const parsed = [];
+  for (const raw of lds) { try { parsed.push(JSON.parse(raw)); } catch { check(false, `${path}: JSON-LD does not parse`); } }
+  check(parsed.some((d) => JSON.stringify(d).includes("ProfessionalService")), `${path}: missing organisation JSON-LD`);
+  if (path !== "/") check(parsed.some((d) => d["@type"] === "BreadcrumbList") && html.includes('aria-label="Breadcrumb"'), `${path}: missing breadcrumbs`);
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, " ");
+  check(!/\bJava\b(?!Script)|Spring Boot|Node\.js/.test(text), `${path}: mentions an unverified technology (Java/Spring Boot/Node.js)`);
+  pages[path] = html;
   console.log(`✓ ${path}  ${title ?? ""}`);
+}
+
+// Homepage: brief section order, five services, Bus Route not featured, media links only (no embeds).
+{
+  const home = pages["/"] ?? "";
+  const order = ["hero-h", "problems-h", "services-h", "projects-h", "process-h", "media-h", "faq-h", "cta-h"].map((id) => home.indexOf(`id="${id}"`));
+  check(order.every((i) => i > 0) && order.every((v, i) => i === 0 || v > order[i - 1]), `/: homepage sections missing or out of order (${order.join(",")})`);
+  for (const s of SERVICES) check(home.includes(s), `/: missing service "${s}"`);
+  check(!/Bus Route/.test(home.replace(/<script[\s\S]*?<\/script>/g, " ")), "/: Bus Route Optimization should not be featured on the homepage");
+  check(!/<iframe/i.test(home) && home.includes("youtube.com/@zenvyq-media"), "/: media section must link to the channel without embeds");
+  const svc = pages["/services"] ?? "";
+  for (const id of ["websites", "ai", "automation", "software", "consulting"]) check(svc.includes(`id="${id}"`), `/services: missing anchor #${id}`);
+  const careers = (pages["/careers"] ?? "").replace(/<script[\s\S]*?<\/script>/g, " ");
+  check((careers.match(/Previous role · not currently open/g) ?? []).length === 3 && !/>Open</.test(careers), "/careers: every role must be labelled as previous and not open");
+  const contact = await (await fetch(`${BASE}/contact?service=consulting`)).text();
+  check(/<option value="Technology Consulting &amp; Custom Solutions" selected/.test(contact), "/contact?service=consulting: service not preselected");
+  const sitemapXml = await (await fetch(`${BASE}/sitemap.xml`)).text();
+  check(!/<loc>https?:\/\/zenvyqlabs\.com/.test(sitemapXml) && sitemapXml.includes(`<loc>${CANONICAL}`), "sitemap: entries must use the canonical www host");
+  check(sitemapXml.includes("/projects/bus-route-optimization"), "sitemap: Bus Route project entry must remain until Phase C");
 }
 
 for (const [path, type] of [["/robots.txt", "text/plain"], ["/sitemap.xml", "xml"]]) {
