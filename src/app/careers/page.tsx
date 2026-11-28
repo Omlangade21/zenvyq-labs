@@ -18,7 +18,7 @@ function mail(r: Role) {
 export default function Careers() {
   return (
     <>
-      <PageHero eyebrow="Careers" crumbs={[{ name: "Careers", path: "/careers" }]} title={<>Build useful things. <span className="em">Learn by doing.</span></>}>We’re a small, practical technology studio. Below are the internship roles we have recruited for. Please read the status and terms before getting in touch.</PageHero>
+      <PageHero eyebrow="Careers" crumbs={[{ name: "Careers", path: "/careers" }]} title={<>Build useful things. <span className="em">Learn by doing.</span></>}>Zenvyq Labs is a small, founder-led technology studio. The internships below were offered previously and are not open right now. Read the status and terms first, then register your interest if one fits.</PageHero>
       <section className="pb-6"><div className="wrap"><div className="rounded-card border border-line border-l-4 border-l-accent bg-card p-6 sm:p-8">
         <h2 className="text-lg font-semibold text-head">Before you apply</h2>
         <ul className="mt-3 space-y-2 text-muted">

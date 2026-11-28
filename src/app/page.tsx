@@ -32,7 +32,7 @@ export default function Home() {
             <p className="eyebrow">Websites · AI · Automation · Custom software</p>
             <h1 id="hero-h" className="display">Build Better. Automate <span className="em text-gradient pr-1">Smarter.</span></h1>
             <DraftMark k="heroSupport" className="mt-8" />
-            <p className="lead mt-4">Zenvyq Labs designs modern websites, adds practical AI and automates the repetitive work that slows a business down, so you can serve customers faster with less manual effort.</p>
+            <p className="lead mt-4">Zenvyq Labs builds modern websites, practical AI and quiet automations that take repetitive work off your team, so you can answer customers faster and spend your time where it counts.</p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Button href="/contact">Start a project <ArrowRight className="h-4 w-4" aria-hidden="true" /></Button>
               <Button href="#services" variant="ghost">See how we help</Button>
@@ -52,7 +52,7 @@ export default function Home() {
       <section id="services" aria-labelledby="services-h" className="section scroll-mt-20">
         <div className="wrap">
           <SectionHead eyebrow="Services" id="services-h" draft="serviceDetails" title={<>Five ways we help you <span className="em">move forward.</span></>}>
-            Each service is scoped around a specific business problem. Use one on its own, or combine them.
+            Every engagement starts from a business problem, not a technology. Use one service on its own, or combine them as you grow.
           </SectionHead>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6">
             {services.map((s, i) => (
@@ -67,7 +67,7 @@ export default function Home() {
       <section id="process" aria-labelledby="process-h" className="section relative scroll-mt-20">
         <div className="wrap">
           <SectionHead eyebrow="How we work" id="process-h" draft="process" title={<>From first conversation to a <span className="em">working solution.</span></>}>
-            A simple, transparent process. Scope is agreed in writing before building starts, and we estimate timelines only once we understand the work.
+            Clear steps and no surprises. The scope is agreed in writing before anything is built, and timelines are estimated only once the work is understood.
           </SectionHead>
           <ProcessSteps />
         </div>

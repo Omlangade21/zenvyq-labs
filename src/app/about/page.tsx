@@ -17,7 +17,7 @@ export default function About() {
   return (
     <>
       <PageHero eyebrow="About Zenvyq Labs" crumbs={[{ name: "About", path: "/about" }]} draft="aboutHero" title={<>A founder-led studio for <span className="em">practical technology.</span></>}>
-        Zenvyq Labs was created around a simple idea: technology should make businesses better, not more complicated.
+        Zenvyq Labs is built on a simple idea: technology should make a business easier to run, not more complicated. You work directly with the person who builds it.
       </PageHero>
 
       <section className="section pt-6" aria-labelledby="founder-h">

@@ -18,7 +18,7 @@ export function MediaFeature() {
               <p className="eyebrow">{site.media.name}</p>
               <DraftMark k="media" className="mb-4" />
               <h2 id="media-h" className="h2">Ideas you can use, <span className="em">on video.</span></h2>
-              <p className="lead mt-6">Short videos on websites, AI and automation for business owners, from Zenvyq Labs.</p>
+              <p className="lead mt-6">Zenvyq Media is our YouTube channel: practical, plain-English ideas on websites, AI and automation, made for business owners rather than engineers.</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a href={site.media.channelUrl} target="_blank" rel="noopener noreferrer" className="btn-primary"><Youtube className="h-5 w-5" aria-hidden="true" />Watch on YouTube<span className="sr-only"> (opens in a new tab)</span></a>
                 <a href={site.media.subscribeUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">Subscribe<span className="sr-only"> to {site.media.name} on YouTube (opens in a new tab)</span></a>

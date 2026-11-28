@@ -4,7 +4,7 @@ import type { ProjectStatus } from "./status";
 /*
  * Service catalogue: the five approved categories (Phase 2 brief, Part 1.2), in the approved order.
  * `id`s are public URL anchors (/services#id, /contact?service=id). Keep existing ids stable.
- * Fields marked DRAFT in src/data/drafts.ts are new wording awaiting founder approval.
+ * Wording registered in src/data/drafts.ts was finalised for the Phase B release.
  * Technology chips list only technologies evidenced by this site or the documented projects
  * (Java/Spring Boot removed: AuraVerify is a Flask project; Node.js removed: not evidenced in any project).
  */
@@ -60,7 +60,7 @@ export const services: Service[] = [
     tech: [] },
 ];
 
-/** Homepage "Problems we solve" (DRAFT copy). Each problem links to the service that addresses it. */
+/** Homepage "Problems we solve". Each problem links to the service that addresses it. */
 export const problems: { text: string; service: string }[] = [
   { text: "Our website looks dated and doesn’t bring in enquiries.", service: "websites" },
   { text: "We re-type the same information into three different tools.", service: "automation" },

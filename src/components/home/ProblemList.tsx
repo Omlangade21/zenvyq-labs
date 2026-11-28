@@ -14,7 +14,7 @@ export function ProblemList() {
           <p className="eyebrow">Problems we solve</p>
           <DraftMark k="problems" className="mb-4" />
           <h2 id="problems-h" className="h2">Sound <span className="em">familiar?</span></h2>
-          <p className="lead mt-6">Most projects start with a frustration rather than a technology. If one of these sounds like your business, there’s a practical fix.</p>
+          <p className="lead mt-6">Good projects rarely start with a technology. They start with a frustration. If one of these sounds like your business, there’s a practical way to fix it.</p>
         </Reveal>
         <ul className="divide-y divide-line border-y border-line">
           {problems.map((p) => {

@@ -21,7 +21,7 @@ export function canonicalSiteUrl(raw: string | undefined): string {
 export const site = {
   name: "Zenvyq Labs",
   tagline: "Build Better. Automate Smarter.",
-  description: "Zenvyq Labs is a technology and digital solutions business helping companies improve their digital presence, streamline operations and implement useful technology.",
+  description: "A founder-led technology studio building modern websites, practical AI, business automation and custom software for growing businesses.",
   url: canonicalSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   founder: { name: "Om Langade", title: "Founder, Zenvyq Labs" },
   email: "hello@zenvyqlabs.com",
