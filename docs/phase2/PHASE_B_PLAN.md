@@ -1,6 +1,6 @@
 # Phase B: Core website redesign — implementation plan
 
-_Status: **PLAN ONLY. Not approved, nothing implemented.** Prepared 2026-11-28 on `phase2/foundations` (Phase A, preview `7e1d2c4`)._
+_Status: **Approved and implemented.** Prepared 2026-11-28 on `phase2/foundations` (Phase A, preview `7e1d2c4`); approved with 11 conditions and built on `phase2/core-redesign` (see `PHASE_B_REPORT.md`, `PHASE_B_PREVIEW_AUDIT.md`). Draft copy finalised in the release commit; production release is tracked in `PHASE_B_PREVIEW_AUDIT.md` §8. The plan text below is kept as approved, not rewritten after the fact._
 
 ## 0. Scope
 
