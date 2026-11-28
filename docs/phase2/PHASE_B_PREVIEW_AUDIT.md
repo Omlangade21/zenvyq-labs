@@ -1,103 +1,196 @@
 # Phase B: Vercel Preview audit
 
-_Date: 2026-11-28 · Branch: `phase2/core-redesign` · Commit: `407fa6e` · Pushed with your approval_
+_Date: 2026-11-28 · Branch: `phase2/core-redesign`_
 
-**Status:** The preview is live and audited.
-- 3 defects found. None has been fixed yet; each needs your approval to fix and re-push:
-  - two are Phase B regressions;
-  - one already exists on production.
-- Nothing was merged or deployed to Production.
-- Phase C has not started.
+| Round | Commit | Preview |
+|---|---|---|
+| 1 (first audit) | `407fa6e` | https://zenvyq-labs-gvzna0dnn-omlangade21s-projects.vercel.app |
+| **2 (D1–D3 fixed, re-audit)** | **`2fbbb3b`** | **https://zenvyq-labs-6owl6anfu-omlangade21s-projects.vercel.app** |
 
-## 1. Deployment
+**Status:**
+- Round 1 found three defects (D1, D2, D3). With your approval all three are now fixed, pushed and re-audited.
+- Every check below passes on the round 2 Preview.
+- Nothing was merged or deployed to Production. Phase C has not started.
+- Draft copy is still labelled pending review, and the release gate still fails on purpose (10 unapproved drafts).
+- **Waiting for your review.**
+
+## 1. Deployment (round 2)
 
 | Item | Value |
 |---|---|
-| Push | Only `refs/heads/phase2/core-redesign` was pushed, as a new branch. All other remote refs are unchanged (`main` is still `a4c3f7f`, `phase2/foundations` is still `7e1d2c4`). |
-| Deployment | id `8132080313`, environment **Preview**, `production_environment: false`, state **success** (16:12 UTC) |
-| URL | https://zenvyq-labs-gvzna0dnn-omlangade21s-projects.vercel.app |
+| Commits pushed | `26c2000` round 1 report · `88da4b1` D1 · `22171f3` D2 · `2fbbb3b` D3. A fast-forward from `407fa6e`; no force-push. |
+| Push | Only `refs/heads/phase2/core-redesign` was pushed. `git ls-remote` before and after: no other ref moved. `main` is still `a4c3f7f`, `phase2/foundations` `7e1d2c4`, `test/redesign-v3` `39e5b4c`, `redesign/brand-theme-careers` `b4b602d`, `docs/update-v3-readme` `b1bfbfa`. |
+| Deployment | id `8132526643`, environment **Preview**, `production_environment: false`, state **success** (16:49 UTC) |
+| URL | https://zenvyq-labs-6owl6anfu-omlangade21s-projects.vercel.app |
 | Branch alias | `zenvyq-labs-git-phase2-core-redesign-omlangade21s-projects.vercel.app` |
-| Access | Vercel Authentication (302 to SSO when signed out); every response carries `x-robots-tag: noindex` |
-| Production | The latest Production deployment is still `a4c3f7f` (2026-10-31). Untouched. |
-| Settings | No DNS, domain, Vercel setting or environment-variable change. No integrations or paid services. |
+| Access | Vercel Authentication (SSO). Every page carries `x-robots-tag: noindex`. |
+| Production | The latest Production deployment is still `7464038147` at `a4c3f7f` (2026-10-31). Untouched. |
+| Settings | No change to DNS, domains, Vercel settings, environment variables or authentication. No new integrations, paid services or dependencies. |
 
-## 2. Results
+This report update is committed locally only. It was not pushed on its own, because that would trigger another deployment for no reason. It will go up with the next approved push. The round 2 Preview contains the round 1 version of this file.
 
-### Pages (signed in, on the preview)
+## 2. Defects: root cause, fix, before and after
 
-Pages checked: `/`, `/services`, `/projects`, `/projects/auraverify`, `/projects/macos-ai-assistant`, `/projects/bus-route-optimization`, `/about`, `/careers`, `/contact`, `/privacy`.
+### D1: enquiry CTA contact cards overflow at 320 px (commit `88da4b1`)
+
+**Root cause.**
+- The card list in `EnquiryCta.tsx` was `grid md:grid-cols-3` with no base column track.
+- Below `md`, the grid used an implicit `auto` track, which grows to the content's min-content width: the unbreakable email address.
+- At 320 px the cards were 334 px wide, and the section's `overflow-hidden` clipped their right edge by about 30 px.
+- The round 1 overflow scan only looked for horizontal page scroll, which `overflow-hidden` suppresses, so it missed this.
+
+**Fix.**
+- Added `grid-cols-1` (`minmax(0, 1fr)`) to the card list.
+- The card value now wraps with `overflow-wrap: anywhere` instead of `truncate`, so a long address wraps rather than being cut off.
+- The same latent pattern existed in 11 other responsive grids. All of them now declare `grid-cols-1`.
+- **Guard:** a new unit test, `tests/layout.test.ts`, fails if any `grid … md:grid-cols-*` class list lacks `grid-cols-1`. I checked that it fails without the fix.
+
+**Before and after** (right edge of the cards on `/about`, on the round 2 Preview):
+
+| Viewport | Before (fix reverted in-page) | After |
+|---|---|---|
+| 320 px | 350 px (overflows by 30) | **304 px** (16 px gutter) |
+| 360 px | 350 px | **344 px** |
+| 375 px | 359 px | **359 px** |
+| 390 px | 374 px | **374 px** |
+
+### D2: `/projects` heading and font-loading layout shift (commit `22171f3`)
+
+**Root cause.**
+- Both fonts loaded through Fontsource CSS with `font-display: swap` and no metric-matched fallback.
+- On a cold desktop load at 1350 px, the hero "Selected work, clearly labelled." first wrapped to two lines in the fallback fonts (147 px tall). When Hanken Grotesk and Fraunces arrived, it re-flowed to one line (73 px), and the project list jumped 73 px.
+- Measured separately, the fallback for the Fraunces italic accent was the larger culprit, about 28% wider than Fraunces.
+
+**Fix** (no new dependency):
+- Fonts now load through `next/font/local` (`src/app/fonts.ts`), using the **same Fontsource woff2 files**. They are served from the site's own origin and preloaded (two `<link rel="preload">` in `<head>`).
+- `font-display: optional` on both fonts:
+  - The browser waits up to about 100 ms for the preloaded file. Normally it arrives, and the page renders in the web font from the first paint.
+  - If it doesn't arrive in time, the fallback is kept for that page view and the web font is used from the next view on.
+  - Either way the font can never swap after first paint, so it cannot move layout.
+- Metric-matched fallbacks:
+  - Hanken Grotesk uses a size-adjusted Arial generated by next/font.
+  - Fraunces uses a hand-tuned "Fraunces Fallback" face in `globals.css`: Times New Roman Italic at `size-adjust: 104%`, with ascent and descent overrides. 104% is the mean width ratio over all 23 accent phrases on the site.
+  - I first tried metric matching alone with `swap`. It still re-wrapped tightly tracked headings at some widths (for example `/projects` at 1440 and `/about` at 390), which is why both fonts use `optional`.
+
+**Trade-off.** On a very slow first visit, a visitor may see the system fallback for that one page view instead of the brand fonts. Layout stays the same and nothing jumps.
+
+**Before and after** (Lighthouse 13.6.0, local build):
+
+| Measurement | Before (`407fa6e`) | After (`2fbbb3b`) |
+|---|---|---|
+| `/projects` desktop, cold load, 5 runs | CLS **0.212** (Performance 90) | CLS **0.000** × 5 (Performance 100) |
+| All 8 audited pages, mobile and desktop | CLS 0.212 on `/projects` desktop, 0 elsewhere | CLS **0.000** on all 16 runs |
+| Mobile, DevTools-throttled network, `/`, `/projects`, `/services`, `/about` | — | CLS **0.000** on all 4 (fonts finished at about 1.6–1.8 s) |
+| Round 2 Preview, `/projects` at 1350 px, 3 loads (layout-shift observer) | — | CLS **0** × 3 |
+
+Your blueprint's target is CLS ≤ 0.01. That is met.
+
+### D3: `/contact` metadata rendered in `<body>` (commit `2fbbb3b`)
+
+**Root cause.**
+- The page read `?service=` through the server `searchParams` prop, which makes the route **dynamic**.
+- For dynamic routes, Next 15.5 streams metadata. Only "HTML-limited" bots get it in `<head>`. Normal browsers *and Googlebot* got `<title>`, the description and the canonical late in `<body>`, and Lighthouse SEO reported "no meta description" (score 92).
+- Production `/contact` behaves the same today.
+
+**Fix.**
+- A new client component, `src/components/ContactForm.tsx`, reads the parameter with `useSearchParams()` inside `<Suspense>`.
+- The Suspense fallback is the same form with nothing preselected, so the prerendered HTML still contains the full form.
+- The page gives the component an id → service-title map, so the service data isn't bundled client-side.
+- A `key` on the form makes a new `?service=` value apply even when you are already on `/contact`.
+- `/contact` now builds as **static (○)**. Every route is now static or SSG: no dynamic routes remain, so no other page's metadata could be affected.
+- The smoke test now checks that the `/contact` metadata sits in `<head>`.
+
+**Before and after:**
+
+| Check | Before | After |
+|---|---|---|
+| Build | `ƒ /contact` (dynamic) | `○ /contact` (static) |
+| Title, description and canonical, browser user agent | in `<body>` | in `<head>` |
+| Same, Googlebot user agent | in `<body>` | in `<head>` |
+| Lighthouse SEO, `/contact` | 92 | **100** (mobile and desktop) |
+| `?service=consulting` preselect | ✅ | ✅ (full load on the Preview, and a client-side link from `/services` → Business Automation) |
+
+## 3. Regression results (round 2)
+
+### Code checks (local, `2fbbb3b`)
 
 | Check | Result |
 |---|---|
-| Status, title, h1 | ✅ All 200, unique titles, exactly one `<h1>` |
-| Canonical and `og:url` | ✅ www canonical; `og:url` matches the canonical |
-| Social tags | ✅ `og:image` present, `twitter:card` = `summary_large_image` |
-| JSON-LD | ✅ Parses on every page; breadcrumbs on inner pages; ItemList on /services; no FAQPage (FAQ copy not yet approved) |
-| Draft labels | ✅ Shown on the homepage, /services and /about |
-| Content rules | ✅ No Java, Spring Boot or Node.js text; no iframes |
-| Sitemap | ✅ `application/xml`, 10 URLs, all www, Bus Route entry still present |
-| Other routes | ✅ `robots.txt` 200; `/opengraph-image` returns `image/png`; unknown route returns 404 |
+| TypeScript, ESLint, Vitest (`npm run check`) | ✅ 62 passed, 1 skipped (the release gate, which runs only under `RELEASE_CHECK=1`), including the new layout test |
+| Production build | ✅ Compiles; all routes ○/●; shared JS 103 kB; `/contact` 150 kB first load |
+| Smoke (`npm run smoke`, 9 pages, robots, sitemap, 404) | ✅ All pass (www canonicals, `og:url`, JSON-LD, breadcrumbs, section order, careers labelling, `/contact` head metadata) |
+| Release gate (`npm run release-check`) | ❌ **as intended**: 10 unapproved draft-copy items. Not bypassed. |
+| `npm audit --omit=dev` | ✅ 0 vulnerabilities |
+| Client bundle secret scan | ✅ `.next/static` locally, and the 16 JS files (617 KB) the Preview serves: no Google/YouTube key pattern, `YOUTUBE_API_KEY`, JWT, `sk-`, `ghp_`, `service_role`, Resend, Turnstile secret or Supabase strings. The only `NEXT_PUBLIC_` variables are `FORM_ENDPOINT`, `SITE_URL` and `WHATSAPP_URL`. |
 
-### Lighthouse 13.6.0
+### Lighthouse 13.6.0: local build of `2fbbb3b` (not the Preview)
 
-Lighthouse could not run against the preview. It is behind Vercel Authentication, and getting past that needs a protection-bypass setting, which I did not change. So these figures come from **the same commit (`407fa6e`) built and served locally** (`next start`). Hosting and network timing differ from Vercel.
+The Preview is behind Vercel Authentication, and Lighthouse can't sign in without a protection-bypass setting, which I did not change. **These are local `next start` figures.** Vercel's hosting and CDN timing will differ.
 
 Scores are Performance / Accessibility / Best Practices / SEO.
 
 | Page | Mobile | Desktop |
 |---|---|---|
-| `/` | 100 / 100 / 100 / 100 ¹ | 100 / 100 / 100 / 100 |
+| `/` | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | `/services` | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| `/projects` | 100 / 100 / 100 / 100 | **90** / 100 / 100 / 100 (CLS 0.212, defect D2) |
+| `/projects` | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 (was 90) |
 | `/projects/auraverify` | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | `/about` | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | `/careers` | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| `/contact` | 100 / 100 / 100 / **92** | 100 / 100 / 100 / **92** (defect D3) |
+| `/contact` | 100 / 100 / 100 / 100 (was SEO 92) | 100 / 100 / 100 / 100 (was SEO 92) |
 | `/privacy` | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 
-¹ The first mobile run of `/` scored 76: one unattributed 1.2 s main-thread task gave TBT 1,190 ms. Three re-runs all scored 100 (TBT 0–10 ms, LCP 0.9 s), so I treated the first run as machine noise.
+Across all runs: CLS 0.000, LCP 0.8–0.9 s on mobile and 0.2 s on desktop, TBT 0–30 ms.
 
-Typical LCP: 0.8–0.9 s on mobile, 0.2 s on desktop.
-
-### Structured data
-
-- **Schema.org Validator** (code input, using the JSON-LD the pages serve):
-  - Homepage graph (ProfessionalService, Person, WebSite): **0 errors, 0 warnings**.
-  - `/services` (BreadcrumbList, ItemList of five Service items): **0 errors, 0 warnings**.
-  - `/projects/auraverify` (BreadcrumbList): **0 errors, 0 warnings**.
-- **Google Rich Results Test** (code input): breadcrumbs on `/projects/auraverify` gave **1 valid item, eligible**.
-  - ProfessionalService, Service and ItemList have no Google rich-result type.
-  - FAQPage is not emitted until the FAQ copy is approved.
-- URL mode could not be used in either validator, because neither can reach the protected preview.
-
-### Responsive, navigation, showcase, form, themes (on the preview)
+### On the round 2 Preview (signed in)
 
 | Check | Result |
 |---|---|
-| Overflow, 10 pages × 320/375/768/1024/1440 | ✅ No page scrolls horizontally. Wide items sit inside intentional scrollers (project tabs, service chips, industries). ❌ One clipped element at 320 px: defect D1. |
-| Mobile menu (375 px) | ✅ Opens with focus on "Home", lists all pages and the CTA, Escape closes it and returns focus to the button |
-| Project showcase | ✅ AuraVerify and macOS tabs; Bus Route absent; ArrowRight moves focus and selection and switches the panel |
-| Themes | ✅ Dark gives `rgb(16,24,40)` and light restores `rgb(244,247,252)`. Dark-mode contrast scan of the homepage (transitions off): 184 text elements, 0 below AA. |
-| Contact form | ✅ `?service=consulting` preselects Consulting. An empty submit marks name, email and details invalid and moves focus to Name. ✅ **No request to Formspree** (blocked in-page as a safeguard; network log shows none). |
+| 10 pages: status, `noindex`, h1, metadata placement | ✅ All 200 with `x-robots-tag: noindex`, exactly one `<h1>`, title, description and canonical in `<head>` |
+| Responsive: 10 pages × 320/360/375/390/768/1024/1440 (70 combinations, previously 50) | ✅ No horizontal scroll and **no clipped elements**. The scan now also flags elements clipped by `overflow-hidden` ancestors, ignoring intentional horizontal scrollers. Same result on the local build. |
+| D1 widths | ✅ See the D1 table |
+| Fonts | ✅ Hanken Grotesk and Fraunces load; `font-display: optional` in the served CSS |
+| Themes | ✅ Dark gives `rgb(16,24,40)`; light restores `rgb(244,247,252)` |
+| Navigation and keyboard | ✅ "Skip to content" is the first tab stop and moves focus to `<main>`. The mobile menu (375 px) opens with focus on "Home", Escape closes it and returns focus to the button. |
+| Contact form | ✅ `?service=consulting` preselects. An empty submit marks name, email and details invalid and focuses Name. ✅ **0 requests to Formspree** (blocked in-page as a safeguard; no real submission). |
+| Draft labels | ✅ Still shown on `/`, `/services` and `/about` |
 
-## 3. Defects found
+### SEO and structured data
 
-| # | Severity | Where | What | Proposed fix |
-|---|---|---|---|---|
-| D1 | Medium, Phase B | Enquiry CTA on every page except /contact, 320 px only | The three contact cards are 334 px wide on a 320 px screen. Their right edge is clipped by about 30 px. The list grid has no `grid-cols-1` mobile track, so the implicit track takes the content's min-content width. My pre-push scan missed this. | Add `grid-cols-1` to `EnquiryCta.tsx` line 22. Extend the overflow scan to flag elements clipped by `overflow-hidden` ancestors. |
-| D2 | Medium, Phase B | `/projects`, desktop, cold load | CLS 0.212 (production: 0.036). At 1350 px the new heading "Selected work, clearly labelled." wraps to 2 lines in the fallback font (147 px) and fits on 1 line in Hanken Grotesk (73 px). When the font loads, the project list jumps 73 px. | Add metric-matched fallback `@font-face` rules (`size-adjust` / `ascent-override`), and use `text-wrap: balance` on page heroes. Re-measure CLS on all pages. |
-| D3 | Low, already on production | `/contact` | Reading `?service=` makes the page dynamic. Next 15.5 then streams its `<title>`, description and canonical into `<body>` (about byte 21,000) for browsers and Googlebot, and Lighthouse flags "no meta description". Production `/contact` does the same today. | Read the service parameter on the client (`useSearchParams` in the form, inside Suspense). The page becomes static again with metadata in `<head>`. |
+| Check | Result |
+|---|---|
+| Metadata placement, 10 pages × browser and Googlebot user agents | ✅ Title, description, canonical and `og:url` all in `<head>` (20/20) |
+| JSON-LD | ✅ Parses on every page: ProfessionalService/Person/WebSite everywhere, BreadcrumbList on inner pages, ItemList on `/services` |
+| Schema.org Validator (code input, round 2 JSON-LD) | ✅ 0 errors, 0 warnings on `/`, `/services`, `/projects/auraverify`, `/contact` |
+| Google Rich Results Test | Not re-run. No structured-data code changed since round 1, when breadcrumbs were valid. The diffs to files containing JSON-LD are class-name and font-variable lines only. |
 
-## 4. Not tested or not possible
+## 4. Remaining limitations and unverified checks
 
-- **Lighthouse on the Vercel preview itself:** blocked by Vercel Authentication; the local build of the same commit was used instead.
-- **Validators in URL mode:** same reason; code input was used.
-- **A real form submission:** not done, as instructed. The success and error states were tested earlier against a stubbed endpoint.
-- **Reduced motion on a real device:** the browser pane cannot emulate it. Please check on a device with Reduce Motion turned on.
-- **Dark-mode contrast on the preview:** scanned on the homepage only. All pages were scanned on the local build before the push (2,038 elements, 0 failures).
-- **Real phones and Safari:** checked with Chromium viewport emulation only.
+- **Lighthouse on the Preview itself:** blocked by Vercel Authentication. The local build of the same commit was used. The Preview CLS figures come from an in-page layout-shift observer, on loads where the fonts may already have been cached.
+- **A truly cold, slow first visit on Vercel:** not measured. By design it cannot shift layout, but the visitor may see fallback fonts for that one page view.
+- **Validators in URL mode:** blocked by Vercel Authentication; code input was used. The Rich Results Test was not re-run (see above).
+- **A real form submission:** not done, as instructed.
+- **Reduced motion on a real device, real phones, and Safari/WebKit:** checked with Chromium viewport emulation only.
+- **Dark-mode contrast:** not re-scanned in round 2. No colour tokens changed.
 
-## 5. `auraverify-pro` committed `.env` (read-only investigation)
+## 5. Blueprint alignment notes (for your review; nothing acted on)
+
+You shared the blueprint after Phase B was built. Points that differ from the current Phase B, for you to decide on:
+
+- **Met:** CLS ≤ 0.01; self-hosted, preloaded Latin fonts.
+- **Differs:**
+  - The blueprint retires Fraunces as a per-heading accent; Phase B still uses it.
+  - The blueprint preloads one font; Phase B preloads two.
+  - The CTA wording "Discuss your project" vs the current wording.
+  - Naming the nav item "Work", and adding a Media nav entry.
+  - Industries as accordions.
+  - An SVG logo.
+- **Not in this Phase B:**
+  - `/api/leads` with a two-step form, Turnstile and Resend (these involve new services, so they need your decision);
+  - security headers;
+  - the React 19 upgrade, which the blueprint lists as required. Phase A kept React 18.3.1 / Next 15.5.
+
+## 6. `auraverify-pro` committed `.env` (read-only investigation, round 1)
 
 **Method.** Metadata came from the GitHub API. A redacting classifier read the file in memory and printed only categories, never variable names or values. Nothing was cloned or modified.
 
@@ -121,16 +214,14 @@ No `service_role` key, database password, or provider key (OpenAI, Google, AWS, 
 - The Supabase anon key is meant to be public. Data safety depends entirely on **Row Level Security**.
 
 **Advice:**
-1. **Check RLS on every table** in that Supabase project (Dashboard → Table Editor or Authentication → Policies). Any table with RLS off can be read and written by anyone holding the anon key. This is the important action.
-2. **Rotation is optional.** Do it only if RLS was ever off on sensitive tables.
-   - Rotating the legacy JWT secret also invalidates the `service_role` key and logs everyone out.
-   - The gentler route is Supabase's newer publishable/secret API keys, then disabling the legacy anon key.
+1. **Check RLS on every table** in that Supabase project. This is the important action.
+2. **Rotation is optional.** Do it only if RLS was ever off on sensitive tables. Prefer Supabase's newer publishable/secret keys over rotating the legacy JWT secret, which also invalidates `service_role` and logs everyone out.
 3. **Hygiene** (when you choose, in that repo):
    - add `.env` and `.env.*` to `.gitignore`;
    - run `git rm --cached .env`;
    - commit a `.env.example` with names only.
-4. **History rewrite is not recommended.** The values are public by design, and a rewrite (`git filter-repo`) would need a force-push. Reconsider only if a real secret is ever committed; in that case rotate first, then rewrite.
+4. **History rewrite is not recommended.** The values are public by design, and a rewrite would need a force-push.
 
-## 6. Cost
+## 7. Cost
 
-**US $0.** Lighthouse 13.6.0 ran via `npx` from the npm registry: it is cached in the npm cache, not installed globally.
+**US $0.** Lighthouse 13.6.0 ran via `npx` from the npm cache; nothing was installed globally. No paid services.
