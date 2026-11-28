@@ -73,7 +73,6 @@ function Profiles() {
   );
 }
 function Route() {
-  const stops = [[90, 330], [190, 270], [300, 250], [410, 190], [500, 140]];
   return (
     <Window title="Network overview">
       <rect x="44" y="94" width="356" height="342" rx="12" className="fill-band" />
