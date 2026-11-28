@@ -5,7 +5,7 @@ import { services } from "@/data/content";
 import { Logo } from "./Logo";
 
 const head = "text-sm font-semibold text-head";
-const link = "inline-flex min-h-[2.25rem] items-center text-[0.95rem] text-muted transition-colors hover:text-head";
+const link = "inline-flex min-h-[2.75rem] items-center text-[0.95rem] text-muted transition-colors hover:text-head";
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /** Footer. A company LinkedIn link is added only once a verified URL is supplied (brief, Part 15). */
@@ -40,7 +40,7 @@ export function Footer() {
       </div>
       <div className="wrap mt-14 flex flex-col gap-2 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:justify-between">
         <p>© {new Date().getFullYear()} Zenvyq Labs. All rights reserved.</p>
-        <Link href="/privacy" className="hover:text-head">Privacy policy</Link>
+        <Link href="/privacy" className="inline-flex min-h-[2.75rem] items-center hover:text-head">Privacy policy</Link>
       </div>
     </footer>
   );

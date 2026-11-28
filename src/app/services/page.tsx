@@ -26,7 +26,7 @@ export default function Services() {
       </PageHero>
       <div className="sticky top-[4.25rem] z-30 border-y border-line bg-[var(--header-bg)] backdrop-blur-md">
         <nav aria-label="Services on this page" className="wrap flex gap-2 overflow-x-auto py-3">
-          {services.map((s) => <a key={s.id} href={`#${s.id}`} className="chip shrink-0 whitespace-nowrap py-2 hover:border-accent hover:text-accent">{s.title}</a>)}
+          {services.map((s) => <a key={s.id} href={`#${s.id}`} className="chip min-h-[2.75rem] shrink-0 items-center whitespace-nowrap py-2 hover:border-accent hover:text-accent">{s.title}</a>)}
         </nav>
       </div>
       {services.map((s, i) => { const Icon = s.icon; return (

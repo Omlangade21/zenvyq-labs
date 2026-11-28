@@ -15,7 +15,7 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
             return (
               <li key={c.path} className="flex items-center gap-1.5">
                 {last ? <span aria-current="page" className="font-medium text-head">{c.name}</span>
-                  : <Link href={c.path} className="rounded-sm py-1 transition-colors hover:text-head">{c.name}</Link>}
+                  : <Link href={c.path} className="inline-flex min-h-[2.75rem] items-center rounded-sm transition-colors hover:text-head">{c.name}</Link>}
                 {!last && <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />}
               </li>
             );

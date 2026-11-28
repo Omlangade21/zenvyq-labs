@@ -44,8 +44,8 @@ export default async function Project({ params }: Props) {
         </aside>
       </div></section>
       <section className="border-t border-line py-10"><div className="wrap flex flex-col justify-between gap-4 sm:flex-row">
-        <Link href="/projects" className="inline-flex items-center gap-2 font-semibold text-muted hover:text-head"><ArrowLeft className="h-4 w-4" aria-hidden="true" />All projects</Link>
-        <Link href={`/projects/${next.slug}`} className="inline-flex items-center gap-2 font-semibold text-accent">Next: {next.title}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+        <Link href="/projects" className="inline-flex min-h-[2.75rem] items-center gap-2 font-semibold text-muted hover:text-head"><ArrowLeft className="h-4 w-4" aria-hidden="true" />All projects</Link>
+        <Link href={`/projects/${next.slug}`} className="inline-flex min-h-[2.75rem] items-center gap-2 font-semibold text-accent">Next: {next.title}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
       </div></section>
     </>
   );

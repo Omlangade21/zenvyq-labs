@@ -32,7 +32,7 @@ export function ThemeSelector() {
     <div role="group" aria-label="Colour theme" className="inline-flex rounded-ui border border-line p-0.5">
       {options.map(({ mode: m, label, Icon }) => (
         <button key={m} type="button" aria-label={label} aria-pressed={mode === m} title={label} onClick={() => choose(m)}
-          className={`grid h-9 w-9 place-items-center rounded-[7px] transition-colors ${mode === m ? "bg-sel text-head" : "text-muted hover:text-head"}`}>
+          className={`grid h-11 w-11 place-items-center max-[359px]:w-9 lg:h-9 lg:w-9 rounded-[7px] transition-colors ${mode === m ? "bg-sel text-head" : "text-muted hover:text-head"}`}>
           <Icon className="h-4 w-4" aria-hidden="true" />
         </button>
       ))}

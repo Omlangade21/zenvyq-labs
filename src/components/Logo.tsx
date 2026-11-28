@@ -8,9 +8,9 @@ export function LogoMark({ size = 36, priority = false }: { size?: number; prior
 }
 export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label={`${site.name} home`}>
+    <Link href="/" className="flex min-h-[2.75rem] items-center gap-2.5" aria-label={`${site.name} home`}>
       <LogoMark size={52} priority />
-      <span className="font-sans text-[1.15rem] font-semibold tracking-[-0.02em] text-head">{site.name}</span>
+      <span className="whitespace-nowrap font-sans text-[1.15rem] font-semibold tracking-[-0.02em] text-head">{site.name}</span>
     </Link>
   );
 }
